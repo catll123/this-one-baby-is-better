@@ -3,6 +3,71 @@ class SpriteKind:
     A = SpriteKind.create()
     Block = SpriteKind.create()
     Mush_Room = SpriteKind.create()
+    COIN = SpriteKind.create()
+
+def on_hit_wall(sprite, location):
+    if Player_1.is_hitting_tile(CollisionDirection.TOP):
+        if tiles.tile_at_location_equals(location, assets.tile("""
+            myTile5
+            """)):
+            
+            def on_throttle():
+                tiles.set_tile_at(location, assets.tile("""
+                    myTile2
+                    """))
+                Mush_Room2()
+                tiles.place_on_tile(Mushroom,
+                    location.get_neighboring_location(CollisionDirection.TOP))
+                Mushroom.vy = -100
+                
+                def on_after():
+                    Mushroom.ay = 500
+                timer.after(100, on_after)
+                
+            timer.throttle("action", 200, on_throttle)
+            
+        if tiles.tile_at_location_equals(location, assets.tile("""
+            myTile1
+            """)):
+            
+            def on_throttle2():
+                global mySprite2
+                tiles.set_tile_at(location, assets.tile("""
+                    myTile2
+                    """))
+                mySprite2 = sprites.create(img("""
+                        . . b b b b . .
+                        . b 5 5 5 5 b .
+                        b 5 d 3 3 d 5 b
+                        b 5 3 5 5 1 5 b
+                        c 5 3 5 5 1 d c
+                        c d d 1 1 d d c
+                        . f d d d d f .
+                        . . f f f f . .
+                        """),
+                    SpriteKind.COIN)
+                tiles.place_on_tile(mySprite2,
+                    location.get_neighboring_location(CollisionDirection.TOP))
+                mySprite2.vy = -100
+                
+                def on_after2():
+                    mySprite2.ay = 500
+                timer.after(100, on_after2)
+                
+            timer.throttle("action", 200, on_throttle2)
+            
+        if tiles.tile_at_location_equals(location, assets.tile("""
+            myTile3
+            """)) and Player_State222 == 1:
+            
+            def on_throttle3():
+                tiles.set_tile_at(location, assets.tile("""
+                    transparency16
+                    """))
+                tiles.set_wall_at(location, False)
+            timer.throttle("action", 200, on_throttle3)
+            
+scene.on_hit_wall(SpriteKind.player, on_hit_wall)
 
 def on_b_pressed():
     controller.move_sprite(Player_1, 180, 0)
@@ -41,23 +106,8 @@ controller.A.on_event(ControllerButtonEvent.PRESSED, on_a_pressed)
 
 def Mush_Room2():
     global Mushroom
-    Mushroom = sprites.create(img("""
-            . . . . . . . e c 7 . . . . . .
-            . . . . e e e c 7 7 e e . . . .
-            . . c e e e e c 7 e 2 2 e e . .
-            . c e e e e e c 6 e e 2 2 2 e .
-            . c e e e 2 e c c 2 4 5 4 2 e .
-            c e e e 2 2 2 2 2 2 4 5 5 2 2 e
-            c e e 2 2 2 2 2 2 2 2 4 4 2 2 e
-            c e e 2 2 2 2 2 2 2 2 2 2 2 2 e
-            c e e 2 2 2 2 2 2 2 2 2 2 2 2 e
-            c e e 2 2 2 2 2 2 2 2 2 2 2 2 e
-            c e e 2 2 2 2 2 2 2 2 2 2 4 2 e
-            . e e e 2 2 2 2 2 2 2 2 2 4 e .
-            . 2 e e 2 2 2 2 2 2 2 2 4 2 e .
-            . . 2 e e 2 2 2 2 2 4 4 2 e . .
-            . . . 2 2 e e 4 4 4 2 e e . . .
-            . . . . . 2 2 e e e e . . . . .
+    Mushroom = sprites.create(assets.image("""
+            SMB_MUSHROOM
             """),
         SpriteKind.Mush_Room)
     Mushroom.set_position(63, 230)
@@ -85,6 +135,10 @@ def on_left_pressed():
         . . . . . . . . . . . . . . . .
         """))
 controller.left.on_event(ControllerButtonEvent.PRESSED, on_left_pressed)
+
+def on_on_overlap2(sprite4, otherSprite3):
+    pass
+sprites.on_overlap(SpriteKind.player, SpriteKind.enemy, on_on_overlap2)
 
 def Jump():
     if Player_1.vy == 0:
@@ -244,7 +298,7 @@ def Background():
             """)),
         music.PlaybackMode.LOOPING_IN_BACKGROUND)
 
-def on_on_overlap2(sprite3, otherSprite):
+def on_on_overlap3(sprite3, otherSprite):
     global Player_State222
     sprites.destroy(Mushroom)
     scene.set_background_image(img("""
@@ -371,7 +425,15 @@ def on_on_overlap2(sprite3, otherSprite):
         """))
     Player_State222 = Player_State222 + 1
     print(Player_State222)
-sprites.on_overlap(SpriteKind.player, SpriteKind.Mush_Room, on_on_overlap2)
+sprites.on_overlap(SpriteKind.player, SpriteKind.Mush_Room, on_on_overlap3)
+
+def on_overlap_tile(sprite2, location2):
+    pass
+scene.on_overlap_tile(SpriteKind.player,
+    assets.tile("""
+        transparency16
+        """),
+    on_overlap_tile)
 
 def Goomba_1():
     global Goomba
@@ -420,29 +482,17 @@ def Brick_Block():
         tiles.place_on_tile(spot, Question_Mark_Block)
 def Player_State():
     pass
-
-def on_overlap_tile(sprite, location):
-    pass
-scene.on_overlap_tile(SpriteKind.player,
-    assets.tile("""
-        transparency16
-        """),
-    on_overlap_tile)
-
 def noon():
     pass
-def on_on_overlap(sprite2: Sprite, otherSprite2: Sprite):
+def on_on_overlap(sprite22: Sprite, otherSprite2: Sprite):
     pass
-
-def on_on_overlap3(sprite4, otherSprite3):
-    pass
-sprites.on_overlap(SpriteKind.player, SpriteKind.enemy, on_on_overlap3)
-
 Player_State2 = 0
+ghost_mode = False
 spot: Sprite = None
 Goomba: Sprite = None
-Mushroom: Sprite = None
 Player_State222 = 0
+mySprite2: Sprite = None
+Mushroom: Sprite = None
 Player_1: Sprite = None
 Background()
 Brick_Block()
@@ -452,54 +502,11 @@ Goomba_1()
 Mush_Room2()
 
 def on_on_update():
-    if Player_State222 <= -1:
-        game.game_over(False)
-game.on_update(on_on_update)
-
-def on_on_update2():
-    player_Stage_0 = 0
-    if Goomba.is_hitting_tile(CollisionDirection.RIGHT):
-        Goomba.vx = -25
-    elif Goomba.is_hitting_tile(CollisionDirection.LEFT):
-        Goomba.vx = 25
-    if player_Stage_0:
-        Player_1.set_image(img("""
-            . . 2 2 b b b b b . . . . . . .
-            . 2 b 4 4 4 4 4 4 b . . . . . .
-            2 2 4 4 4 4 d d 4 4 b . . . . .
-            2 b 4 4 4 4 4 4 d 4 b . . . . .
-            2 b 4 4 4 4 4 4 4 d 4 b . . . .
-            2 b 4 4 4 4 4 4 4 4 4 b . . . .
-            2 b 4 4 4 4 4 4 4 4 4 e . . . .
-            2 2 b 4 4 4 4 4 4 4 b e . . . .
-            . 2 b b b 4 4 4 b b b e . . . .
-            . . e b b b b b b b e e . . . .
-            . . . e e b 4 4 b e e e b . . .
-            . . . . . e e e e e e b d b b .
-            . . . . . . . . . . . b 1 1 1 b
-            . . . . . . . . . . . c 1 d d b
-            . . . . . . . . . . . c 1 b c .
-            . . . . . . . . . . . . c c . .
-            """))
-    else:
-        pass
-game.on_update(on_on_update2)
-
-def on_on_update3():
-    if Mushroom.is_hitting_tile(CollisionDirection.RIGHT):
-        Mushroom.vx = -25
-    elif Mushroom.is_hitting_tile(CollisionDirection.LEFT):
-        Mushroom.vx = 25
-game.on_update(on_on_update3)
-
-def on_on_update4():
-    pass
-game.on_update(on_on_update4)
-
-def on_forever():
-    global Player_State222, Player_State2
+    global ghost_mode, Player_State222, Player_State2
     if Player_1.overlaps_with(Goomba):
-        pause(200)
+        pause(300)
+        Player_1.set_flag(SpriteFlag.GHOST_THROUGH_SPRITES, True)
+        ghost_mode = True
         if Player_State222 == 0:
             Player_State222 = -1
             pause(100)
@@ -509,4 +516,99 @@ def on_forever():
         elif Player_State222 == 2:
             Player_State2 = 1
             pause(100)
+game.on_update(on_on_update)
+
+def on_on_update2():
+    if Player_State222 <= -1:
+        game.game_over(False)
+game.on_update(on_on_update2)
+
+def on_on_update3():
+    if Goomba.is_hitting_tile(CollisionDirection.RIGHT):
+        Goomba.vx = -25
+        Goomba.set_image(img("""
+            ........................
+            ..........cc............
+            .........ccc............
+            .....ccccccc.ccc........
+            ...cc555555ccccc........
+            ..c5555555555bcc........
+            .c55551ff55555b.ccc.....
+            c55555ff5555555bccc.....
+            c55d555555555555bc......
+            c55555bb555555555b.c....
+            .cbb31b5555ddd555bcc....
+            .c5333b555ddddd55dcc....
+            .c533b55ddddddd5ddc.....
+            ..c555dbbb555bddddb.c...
+            ...cccb55555bbdddddcc...
+            ....ccb555ccdddddddcc...
+            ..ccccbcccdddddddddcccc.
+            ..c55cbbbd55ddddddddcdc.
+            ...c5cccd555ddddddddddc.
+            ....cc555d5ddbbbbddddbc.
+            ......5555ddbbbbbdddbc..
+            ......c5555dbbbbbbccc...
+            .......c555cccccccc.....
+            ........ccc.............
+            """))
+    elif Goomba.is_hitting_tile(CollisionDirection.LEFT):
+        Goomba.vx = 25
+        Goomba.set_image(img("""
+            ........................
+            ........................
+            ...........cc...........
+            ...........cccc.........
+            .......cc...ccccccc.....
+            .......cccccc555555cc...
+            ........ccb5555555555c..
+            .....cc..b555555555555c.
+            .....cccb555555ff155555c
+            .....ccb55555555ff55d55c
+            ......b5555555555555555c
+            ...c..b555d55555bb13bbc.
+            ...cccd55ddddd55bb3335c.
+            ....cbdddddddddd55b335c.
+            ..cccdddddb55bdddd5555c.
+            ..cccdddddb555bbbbcccc..
+            ...ccddddddb5555cbcdc...
+            ccccbdddddddcb55cbcc....
+            cddddddddd55dbccbbc.....
+            cbdddddddd555dbbbcc.....
+            .ccbdddbbdd555bbcdbcc...
+            ...cccbbbbdd55ccdddbc...
+            ......cccbdddbccccccc...
+            ........cdd555dc........
+            """))
+game.on_update(on_on_update3)
+
+def on_on_update4():
+    if Mushroom.is_hitting_tile(CollisionDirection.RIGHT):
+        Mushroom.vx = -25
+    elif Mushroom.is_hitting_tile(CollisionDirection.LEFT):
+        Mushroom.vx = 25
+game.on_update(on_on_update4)
+
+def on_on_update5():
+    pass
+game.on_update(on_on_update5)
+
+def on_forever():
+    global ghost_mode
+    if ghost_mode == True:
+        pause(2000)
+        ghost_mode = False
+        Player_1.set_flag(SpriteFlag.GHOST_THROUGH_SPRITES, False)
 forever(on_forever)
+
+def on_forever2():
+    pass
+forever(on_forever2)
+
+def on_forever3():
+    pass
+forever(on_forever3)
+
+
+
+

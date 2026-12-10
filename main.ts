@@ -77,24 +77,7 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     Jump()
 })
 function Mush_Room2 () {
-    Mushroom = sprites.create(img`
-        . . . . . . . e c 7 . . . . . . 
-        . . . . e e e c 7 7 e e . . . . 
-        . . c e e e e c 7 e 2 2 e e . . 
-        . c e e e e e c 6 e e 2 2 2 e . 
-        . c e e e 2 e c c 2 4 5 4 2 e . 
-        c e e e 2 2 2 2 2 2 4 5 5 2 2 e 
-        c e e 2 2 2 2 2 2 2 2 4 4 2 2 e 
-        c e e 2 2 2 2 2 2 2 2 2 2 2 2 e 
-        c e e 2 2 2 2 2 2 2 2 2 2 2 2 e 
-        c e e 2 2 2 2 2 2 2 2 2 2 2 2 e 
-        c e e 2 2 2 2 2 2 2 2 2 2 4 2 e 
-        . e e e 2 2 2 2 2 2 2 2 2 4 e . 
-        . 2 e e 2 2 2 2 2 2 2 2 4 2 e . 
-        . . 2 e e 2 2 2 2 2 4 4 2 e . . 
-        . . . 2 2 e e 4 4 4 2 e e . . . 
-        . . . . . 2 2 e e e e . . . . . 
-        `, SpriteKind.Mush_Room)
+    Mushroom = sprites.create(assets.image`SMB_MUSHROOM`, SpriteKind.Mush_Room)
     Mushroom.setPosition(63, 230)
     Mushroom.vx = 25
 }
@@ -404,6 +387,9 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Mush_Room, function (sprite3, ot
     Player_State222 = Player_State222 + 1
     console.log(Player_State222)
 })
+scene.onOverlapTile(SpriteKind.Player, assets.tile`transparency16`, function (sprite2, location2) {
+	
+})
 function Goomba_1 () {
     Goomba = sprites.create(img`
         ........................
@@ -446,13 +432,10 @@ function Brick_Block () {
 function Player_State () {
 	
 }
-scene.onOverlapTile(SpriteKind.Player, assets.tile`transparency16`, function (sprite, location) {
-	
-})
 function noon () {
 	
 }
-function on_on_overlap (sprite2: Sprite, otherSprite2: Sprite) {
+function on_on_overlap (sprite22: Sprite, otherSprite2: Sprite) {
 	
 }
 let Player_State2 = 0
