@@ -6,6 +6,17 @@ namespace SpriteKind {
 }
 scene.onHitWall(SpriteKind.Player, function (sprite, location) {
     if (Player_1.isHittingTile(CollisionDirection.Top)) {
+        if (tiles.tileAtLocationEquals(location, assets.tile`myTile5`)) {
+            timer.throttle("action", 200, function () {
+                tiles.setTileAt(location, assets.tile`myTile2`)
+                Mush_Room2()
+                tiles.placeOnTile(Mushroom, location.getNeighboringLocation(CollisionDirection.Top))
+                Mushroom.vy = -100
+                timer.after(100, function () {
+                    Mushroom.ay = 500
+                })
+            })
+        }
         if (tiles.tileAtLocationEquals(location, assets.tile`myTile1`)) {
             timer.throttle("action", 200, function () {
                 tiles.setTileAt(location, assets.tile`myTile2`)
@@ -448,9 +459,9 @@ let Player_State2 = 0
 let ghost_mode = false
 let spot: Sprite = null
 let Goomba: Sprite = null
-let Mushroom: Sprite = null
 let Player_State222 = 0
 let mySprite2: Sprite = null
+let Mushroom: Sprite = null
 let Player_1: Sprite = null
 Background()
 Brick_Block()
