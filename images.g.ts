@@ -60,25 +60,6 @@ namespace myImages {
 1 1 1 1 1 e e e e e e e e e e e 
 1 1 1 1 1 e e e e e e e e e e e 
 `;
-            case "image4":
-            case "SMB_BRICK":return img`
-d d d d d d d d d d d d d d d . 
-e e e e e e f e e e e e e e e f 
-e e e e e e f e e e e e e e e f 
-f f f f f f f f f f f f f f f f 
-e e f e e e e e e e f e e e e e 
-e e f e e e e e e e f e e e e e 
-e e f e e e e e e e f e e e e e 
-f f f f f f f f f f f f f f f f 
-e e e e e e f e e e e e e e e f 
-e e e e e e f e e e e e e e e f 
-e e e e e e f e e e e e e e e f 
-f f f f f f f f f f f f f f f f 
-e e f e e e e e e e f e e e e e 
-e e f e e e e e e e f e e e e e 
-e e f e e e e e e e f e e e e e 
-f f f f f f f f f f f f f f f f 
-`;
             case "image5":
             case "MUSHROOM_SMB":return img`
 ........4444444.........
@@ -125,6 +106,25 @@ f f f f f f f f f f f f f f f f
 . . . 1 1 1 1 1 1 4 1 . . . . 
 . . . 1 1 1 1 1 1 4 1 . . . . 
 . . . . 1 1 1 1 4 1 . . . . . 
+`;
+            case "image4":
+            case "SMB_BRICK":return img`
+d d d d d d d d d d d d d d d . 
+e e e e e e f e e e e e e e e f 
+e e e e e e f e e e e e e e e f 
+f f f f f f f f f f f f f f f f 
+e e f e e e e e e e f e e e e e 
+e e f e e e e e e e f e e e e e 
+e e f e e e e e e e f e e e e e 
+f f f f f f f f f f f f f f f f 
+e e e e e e f e e e e e e e e f 
+e e e e e e f e e e e e e e e f 
+e e e e e e f e e e e e e e e f 
+f f f f f f f f f f f f f f f f 
+e e f e e e e e e e f e e e e e 
+e e f e e e e e e e f e e e e e 
+e e f e e e e e e e f e e e e e 
+f f f f f f f f f f f f f f f f 
 `;
         }
         return null;
